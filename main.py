@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
-"""Donut Duel entry: Brown-Butter Glazed Ring Donuts.
+"""Donut Duel v2 entry: Brown-Butter Cinnamon Ring Donuts.
 
-Writes one donut recipe to /output/entry.txt. The recipe is a complete,
-beginner-proof yeasted ring donut with exact amounts, timed steps with
-temperatures, and a brown-butter glaze. Pure standard library, no I/O
-besides the single output file.
+Writes one complete donut recipe to /output/entry.txt (or
+$MAKEFUN_OUTPUT_DIR/entry.txt). Exact amounts for dough and glaze,
+timed steps with temperatures, and the beginner failure-points
+pre-empted: hand-vs-mixer knead times, poke test, scrap re-roll,
+parchment handling, oil depth and reheat between batches, sifted
+icing sugar. Standard library only, deterministic.
 """
 
 import os
 
-RECIPE = """Brown-Butter Glazed Ring Donuts - makes 12
+RECIPE = """Brown-Butter Cinnamon Ring Donuts - makes 12
 
-Dough: 500 g bread flour, 7 g instant yeast, 60 g sugar, 8 g salt, 2 large eggs (100 g), 200 ml milk at 35°C, 60 g soft butter.
-Glaze: 60 g unsalted butter, 150 g icing sugar, 45 ml milk, 1 tsp vanilla, pinch of salt.
+Dough: 500 g bread flour, 7 g instant yeast, 60 g sugar, 8 g salt, 2 eggs (100 g), 200 ml milk at 35°C, 60 g soft butter.
+Glaze: 60 g butter, 150 g icing sugar, 45 ml milk, 1 tsp vanilla, 2 g cinnamon, 1 g salt.
 
-1. Mix flour, yeast, sugar, salt. Add eggs and milk; knead 8 minutes until smooth.
-2. Knead in butter bit by bit, 5 minutes more, until glossy and springy.
-3. Cover; prove 60-90 minutes at 21-24°C until doubled.
-4. Roll 1 cm thick; cut 12 rings (8 cm cutter, 3 cm hole). Place on individual floured parchment squares; cover and rest 30 minutes.
-5. Heat 1 L vegetable oil to 180°C. Lower 3 rings in on parchment; remove paper with tongs. Fry 60-75 seconds a side until golden with a pale ring. Drain on rack.
-6. Melt glaze butter on medium heat 3 minutes until brown-flecked and nutty; whisk in icing sugar, milk, vanilla and salt off heat.
-7. Dip warm tops in glaze; set 10 minutes. Dough can prove overnight in fridge at 4°C."""
+1. Mix flour, yeast, sugar, salt. Add eggs, milk; knead 8 min (12 by hand) until smooth.
+2. Knead in butter bit by bit, 5 min more, until glossy, springy.
+3. Cover; prove 60-90 min at 21-24°C until doubled; a poke springs back slowly.
+4. Roll 1 cm thick; cut 12 rings (8 cm cutter, 3 cm hole), re-rolling scraps once. Rest on floured parchment squares, covered, 30 min.
+5. Heat 1 L oil (5 cm deep) to 180°C. Lower 3 rings in on parchment; remove paper with tongs. Fry 60-75 sec a side until golden with a pale ring. Drain; return oil to 180°C between batches.
+6. Brown glaze butter on medium heat 3 min until nutty, brown-flecked; off heat whisk in sifted sugar, milk, vanilla, cinnamon, salt.
+7. Dip warm tops in glaze; set 10 min."""
 
 
 def main() -> None:
